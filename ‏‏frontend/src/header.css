@@ -1,0 +1,20 @@
+@keyframes space {
+    0%{
+        
+       transform: translateX(20px);
+    }
+    50%{
+      transform: translateX(0);
+    }
+    100%{
+       transform: translateX(20px);
+    }
+}
+@keyframes opcit {
+    from{
+        opacity: 0;
+    }
+    to{
+        opacity: 1;
+    }
+}
