@@ -96,7 +96,7 @@ const dentists = [
 ];
   return (
     <div className="bg-inverse pt-12 pb-12" style={{display:"flex" ,alignItems:"center", flexDirection:"column"}}>
-      <button type="button" class="btn-solid theme-primary w-10 m-5">
+      <button type="button" className="btn-solid theme-primary w-10 m-5">
         Meet Our Dentists
       </button>
       <h1 style={{color:"black"}}>Expert Dental Care</h1>
@@ -127,7 +127,7 @@ const dentists = [
         <h5 className="fg-primary">{doctor.specialty}</h5>
         <p className="card-text" style={{textAlign:"center"}}>{doctor.description}</p>
         <div style={{display:"flex",justifyContent:"center",alignItems:"center"}}>
-             <a href="#" class="btn-solid theme-primary" >more details</a>
+             <a href="#" className="btn-solid theme-primary" >more details</a>
         </div>
     
       </div>

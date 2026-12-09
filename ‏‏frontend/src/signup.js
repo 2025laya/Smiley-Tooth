@@ -4,13 +4,14 @@ import { useState } from "react";
 import Swal from 'sweetalert2';
 export default function Sign({setpage}) {
   const [form, setform] = useState({
-    fullname:"",
+    fullName:"",
     email: "",
     password: "",
       role: "",
        phone: "",
          experienceYears: "",
            education: "",
+           EducationPlace:"",
              workplace: "",
              conferences: "",
              certificates:"",
@@ -32,6 +33,8 @@ export default function Sign({setpage}) {
    }
   function back(){
     setstep(1);
+    if(form.role==="doctor")
+      setbtnext("Next");
   }
 const [step,setstep]=useState(1);
    
@@ -60,6 +63,19 @@ const [step,setstep]=useState(1);
   function certificateschange(event){
     setform({...form ,certificates:event.target.value.split(",") })
   }
+    function EducationPlace(event){
+    setform({...form ,EducationPlace:event.target.value })
+  }
+ function rolechange(event){
+  const roleperson=event.target.value
+    setform({...form ,role:event.target.value });
+    if(roleperson==="doctor"){
+      setbtnext("Next");}
+      else{
+        setbtnext("Sign Up");
+
+    }
+  }
 
  
   function emailchange(event) {
@@ -69,41 +85,66 @@ const [step,setstep]=useState(1);
     setform({ ...form, password: event.target.value });
   }
   function namechange(event){
-    setform({...form,fullname:event.target.value});
+    setform({...form,fullName:event.target.value});
   }
  
  
   async function submit(event) {
     event.preventDefault();
-    if(btnnext==="Next")
+    if(form.password.length<6){
+      Swal.fire({
+        title:"كلمة المرور قصيرة",
+        text:"يجب ان تتكون من 6 محارف على الأقل",
+        icon:"warning",
+        confirmButtonText:"حسنا",
+        confirmButtonColor:"#3b82f6",
+        timer:1000
+      });
+      return;
+    }
+    if(btnnext==="Next"){
       setstep(2);
     setbtnext("sign up");
-    console.log(form.fullname,form.email, form.password,form.phon);
-    const data={fullname:form.fullname,email:form.email,password:form.password,phon:form.phon};
+    return;}
+    console.log(form.fullName,form.email, form.password,form.phone);
+    const data={fullName:form.fullName,email:form.email,password:form.password,role:form.role};
+    if(form.role==="doctor"){
+      data.experienceYears=form.experienceYears;
+    data.phone=form.phone;
+     data.EducationPlace=form.EducationPlace;
+      data.education=form.education;
+       data.conferences=Array.isArray(form.conferences)?form.conferences:[];
+        data.workplace=form.workplace;
+         data.certificates=Array.isArray(form.certificates)?form.certificates:[];
+          data.bio=form.bio;
+          data.profileImage=form.profileImage;
+          data.role=form.role;
+
+    };
     console.log("register data", data);
   
   try{
     const response = await fetch("http://localhost:5000/api/auth/register",{
-      method:'POST',
-      headers:{
-        'content-Type':"application/json"
-      },
-      body:JSON.stringify(data)
+      method: 'POST', 
+                headers: {
+                    'Content-Type': 'application/json', 
+                },
+                body: JSON.stringify(data),
     });
     const result= await response.json();
     if(!response.ok){
       Swal.fire({
-                 title: "Incorrect password or email",        
-                 text: result.msg,   
+                 title: "Error",        
+                 text: result.msg || result.message || result.error || JSON.stringify(result),
                  icon: 'error',        
                  confirmButtonText:'Ok',
                  confirmButtonColor: '#d33', 
                  timer: 3000  
                 }) 
-                return;
+                return; 
     }
     console.log("success",result);
-         Swal.fire({
+         Swal.fire({  
                  title: "Success!",        
                  text:   "The operation was completed successfully",   
                  icon: 'success',        
@@ -141,7 +182,7 @@ console.error("error",error)
       >
         <div
           style={{
-            marginbottom: "20px:",
+            marginBottom: "20px",
             marginLeft: "60px",
             display: "flex",
             justifyContent: "center",
@@ -154,17 +195,18 @@ console.error("error",error)
         </div>
 
         <h2 style={{ marginLeft: "60px" }}>Sign Up</h2>
-           <h4 style={{ marginLeft: "60px",paddingbottom:"100%" }}>Glad to have you here!</h4>
+           <h4 style={{ marginLeft: "60px" }}>Glad to have you here!</h4>
+          {step===1?(
         
         <form  onSubmit={submit} style={{ display:step===1 ? "flex" :"none", flexDirection: "column",gap:"5%"}}>
             <div style={{ display: "flex", alignItems: "center", gap: "2%" }}>
             
-            <i class="fa-regular fa-envelope"></i>
+           <i className="fa-regular fa-user"></i>
 
             <input
-              name="fullname"
+              name="fullName"
               type="text"
-              value={form.fullname}
+              value={form.fullName}
               placeholder="name"
               onChange={namechange}
               style={{
@@ -180,7 +222,7 @@ console.error("error",error)
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "2%" }}>
             
-            <i class="fa-regular fa-envelope"></i>
+            <i className="fa-regular fa-envelope"></i>
 
             <input
               name="email"
@@ -200,11 +242,11 @@ console.error("error",error)
             />
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "2%" }}>
-            <i class="fa-solid fa-lock"></i>
+            <i className="fa-solid fa-lock"></i>
 
             <input
               name="password"
-              type="text"
+              type="password"
               value={form.password}
               onChange={passwordchange}
               placeholder="password"
@@ -215,18 +257,21 @@ console.error("error",error)
                 borderBottom: "3px solid #4b6a95",
                 fontSize: "20px",
               }}
+              minLength={6}
               required
             />
+          
+
           </div>
          
            <div style={{display:"flex" ,gap:"3%",fontSize:"20px",justifyContent:"center"}}>
-          <input type="radio" name="role" value="doctor" onClick={changebuttun}  required/>
-          <lable htmlFor="doctor">doctor</lable>
+          <input id="doctor" type="radio" name="role" value="doctor"  checked={form.role==="doctor"} onChange={rolechange}  required/>
+          <label  htmlFor="doctor">doctor</label>
 
-          <input type="radio" name="role" value="patient" onClick={changebuttun} required/>
-          <lable htmlFor="patient">patient</lable>
+          <input id="patient" type="radio" name="role" value="patient" checked={form.role==="patient"} onChange={rolechange} required/>
+          <label  htmlFor="patient">patient</label>
           </div>
-          <button type="submit" onClick={submit}
+          <button type="submit" 
             style={{
               marginLeft: "55px",
               width: "250px",
@@ -244,20 +289,20 @@ console.error("error",error)
           >
            {btnnext}
           </button>
-          <button style={{border:"none" ,backgroundColor:"transparent",width:"60%"}} onClick={gotosignin}> Sing In</button>
-        </form>
-        <div style={{display:step===1 ? "none" :"block",marginLeft:"35%"}}>
-        <form style={{display:"flex",flexDirection:"column"}}>
+          <button type="button" style={{border:"none" ,backgroundColor:"transparent",width:"60%"}} onClick={gotosignin}> Sign In</button>
+        </form>):(
+        <div style={{marginLeft:"35%"}}>
+        <form  onSubmit={submit} style={{display:"flex",flexDirection:"column"}}>
           
                <div style={{ display: "flex", alignItems: "center", gap: "2%",marginBottom:"2%"}}>
            <i className="fa-solid fa-phone"></i>
 
             <input
-              name="phon"
+              name="phone"
               type="number"
-              value={form.phon}
+              value={form.phone}
               onChange={phonechange}
-              placeholder="phon"
+              placeholder="phone"
               style={{
                 width: "300px",
                 height: "50px",
@@ -265,7 +310,7 @@ console.error("error",error)
                 borderBottom: "3px solid #4b6a95",
                 fontSize: "20px",
               }}
-              required={step===2}
+              required
             />
           </div>
                         <div style={{ display: "flex", alignItems: "center", gap: "2%",marginBottom:"2%"}}>
@@ -287,7 +332,7 @@ console.error("error",error)
                 backgroundColor: " linear-gradient(to right, #f8fafc, #17191c)",
                 fontSize: "20px",
               }}
-              required={step===2}
+              required
             />
             </div>
              <div style={{ display: "flex", alignItems: "center", gap: "2%",marginBottom:"2%"}}>
@@ -295,9 +340,9 @@ console.error("error",error)
                  <input
               name="EducationPlace"
               type="text"
-              value={form.EducationPlace}
+              value={form.EducationPlace} 
               placeholder="Education Place"
-              onChange={educationchange}
+              onChange={EducationPlace}
               style={{
                 width: "300px",
                 height: "50px",
@@ -306,7 +351,7 @@ console.error("error",error)
                 backgroundColor: " linear-gradient(to right, #f8fafc, #17191c)",
                 fontSize: "20px",
               }}
-              required={step===2}
+              required
             />
             </div>
              <div style={{ display: "flex", alignItems: "center", gap: "2%",marginBottom:"2%"}}>
@@ -325,7 +370,7 @@ console.error("error",error)
                 backgroundColor: " linear-gradient(to right, #f8fafc, #17191c)",
                 fontSize: "20px",
               }}
-              required={step===2}
+              required
             />
             </div>
              <div style={{ display: "flex", alignItems: "center", gap: "2%",marginBottom:"2%"}}>
@@ -344,7 +389,7 @@ console.error("error",error)
                 backgroundColor: " linear-gradient(to right, #f8fafc, #17191c)",
                 fontSize: "20px",
               }}
-              required={step===2}
+              required
             />
             </div>
              <div style={{ display: "flex", alignItems: "center", gap: "2%",marginBottom:"2%"}}>
@@ -363,7 +408,7 @@ console.error("error",error)
                 backgroundColor: " linear-gradient(to right, #f8fafc, #17191c)",
                 fontSize: "20px",
               }}
-              required={step===2}
+              required
             />
             </div>
              <div style={{ display: "flex", alignItems: "center", gap: "2%",marginBottom:"2%"}}>
@@ -382,14 +427,14 @@ console.error("error",error)
                 backgroundColor: " linear-gradient(to right, #f8fafc, #17191c)",
                 fontSize: "20px",
               }}
-              required={step===2}
+              required
             />
             </div>
              <div style={{ display: "flex", alignItems: "center", gap: "2%",marginBottom:"2%"}}>
             <i className="fa-solid fa-circle-user"></i>
              <input
               name="profileImage"
-              type="text"
+              type="url"
               value={form.profileImage}
               placeholder="profile Image"
               onChange={profileImagechange}
@@ -401,12 +446,12 @@ console.error("error",error)
                 backgroundColor: " linear-gradient(to right, #f8fafc, #17191c)",
                 fontSize: "20px",
               }}
-              required={step===2}
+              required
             />
           </div>
-        </form>
+       
         <div style={{display:"flex", gap:"5%",marginRight:"45%"}}>
-          <button type="submit" onClick={back}
+          <button type="button" onClick={back}
             style={{
               marginLeft: "55px",
               width: "230px",
@@ -424,7 +469,7 @@ console.error("error",error)
           >
           back
           </button>
-              <button type="submit" onClick={submit}
+              <button type="submit"
             style={{
               marginLeft: "55px",
               width: "230px",
@@ -443,7 +488,8 @@ console.error("error",error)
            {btnnext}
           </button>
           </div>
-          </div>
+           </form>
+          </div>)}
       </div>
     
     </div>

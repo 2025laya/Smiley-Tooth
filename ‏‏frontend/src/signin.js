@@ -4,7 +4,7 @@ import { useState } from "react";
 import Swal from 'sweetalert2';
 export default function Signin({setpage}) {
   const [form, setform] = useState({
-     fullname:"",
+
      email: "",
      password: "",
    });
@@ -17,20 +17,15 @@ export default function Signin({setpage}) {
    function passwordchange(event) {
      setform({ ...form, password: event.target.value });
    }
-   function namechange(event){
-     setform({...form,fullname:event.target.value});
-   }
-   function phonchange(event){
-     setform({...form,phon:event.target.value})
-   }
+
    async function submit(event) {
      event.preventDefault();
-     console.log(form.fullname,form.email, form.password,form.phon);
-     const data={fullname:form.fullname,email:form.email,password:form.password,phon:form.phon};
+     console.log(form.email, form.password,);
+     const data={email:form.email,password:form.password};
      console.log("register data", data);
    
    try{
-     const response = await fetch("http://localhost:5000/api/auth/register",{
+     const response = await fetch("http://localhost:5000/api/auth/login",{
        method:'POST',
        headers:{
          'content-Type':"application/json"
@@ -40,8 +35,8 @@ export default function Signin({setpage}) {
      const result= await response.json();
      if(!response.ok){
        Swal.fire({
-                  title: "Incorrect password or email",        
-                  text: result.msg,   
+                  title: "Error",        
+                  text: result.message|| result.msg,   
                   icon: 'error',        
                   confirmButtonText:'Ok',
                   confirmButtonColor: '#d33', 
@@ -86,7 +81,7 @@ export default function Signin({setpage}) {
       >
         <div
           style={{
-            marginbottom: "20px:",
+            marginBottom: "20px",
             marginLeft: "60px",
             display: "flex",
             justifyContent: "center",
@@ -103,7 +98,7 @@ export default function Signin({setpage}) {
          <h4 style={{ marginLeft: "60px" }}>welcome to your smile portal</h4>
         <form  onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: "20%" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "5%" }}>
-            <i class="fa-regular fa-envelope"></i>
+            <i className="fa-regular fa-envelope"></i>
 
             <input
               name="email"
@@ -123,11 +118,11 @@ export default function Signin({setpage}) {
             />
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "5%" }}>
-            <i class="fa-solid fa-lock"></i>
+            <i className="fa-solid fa-lock"></i>
 
             <input
               name="password"
-              type="text"
+              type="password"
               value={form.password}
               onChange={passwordchange}
               placeholder="password"
@@ -142,7 +137,7 @@ export default function Signin({setpage}) {
             />
           </div>
           <div>
-          <button onClick={submit}
+          <button type="button" onClick={submit}
             style={{
               marginLeft: "55px",
               width: "250px",

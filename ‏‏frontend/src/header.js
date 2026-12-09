@@ -134,7 +134,7 @@ export default function header({setpage}) {
         }}
       >
         <div>
-          <i class="fa-solid fa-tooth" style={{ color: "#3b82f6" }}></i>
+          <i className="fa-solid fa-tooth" style={{ color: "#3b82f6" }}></i>
           <h4 className="font1 mb-0">General Dentistry</h4>
           <p className="font2 mb-0" style={{ fontSize: "14px", color: "gray" }}>
             Complete care for<br></br> a healthy smile
@@ -142,7 +142,7 @@ export default function header({setpage}) {
         </div>
         <div>
           <i
-            class="fa-solid fa-wand-magic-sparkles"
+            className="fa-solid fa-wand-magic-sparkles"
             style={{ color: "#3b82f6" }}
           ></i>
 
@@ -152,7 +152,7 @@ export default function header({setpage}) {
           </p>
         </div>
         <div>
-          <i class="fa-solid fa-teeth" style={{ color: "#3b82f6" }}></i>
+          <i className="fa-solid fa-teeth" style={{ color: "#3b82f6" }}></i>
 
           <h4 className="font1 mb-0">Dental Implants</h4>
           <p className="font2 mb-0" style={{ fontSize: "14px", color: "gray" }}>
@@ -161,7 +161,7 @@ export default function header({setpage}) {
         </div>
         <div>
           <i
-            class="fa-solid fa-face-smile-beam"
+            className="fa-solid fa-face-smile-beam"
             style={{ color: "#3b82f6" }}
           ></i>
 
@@ -215,7 +215,7 @@ export default function header({setpage}) {
           >
             <div>
               <i
-                class="fa-regular fa-calendar-check"
+                className="fa-regular fa-calendar-check"
                 style={{ color: "#ffffff" }}
               ></i>
 
@@ -231,7 +231,7 @@ export default function header({setpage}) {
             </div>
             <div>
               <i
-                class="fa-solid fa-user-doctor"
+                className="fa-solid fa-user-doctor"
                 style={{ color: "#ffffff" }}
               ></i>
 
@@ -247,7 +247,7 @@ export default function header({setpage}) {
             </div>
             <div>
               <i
-                class="fa-solid fa-shield-halved"
+                className="fa-solid fa-shield-halved"
                 style={{ color: "#ffffff" }}
               ></i>
 
