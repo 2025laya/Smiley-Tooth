@@ -5,13 +5,16 @@ import logo from "./image/logo.png";
 import "./header.css";
 
 // import "@fontsource/agbalumo";
-export default function header() {
+export default function header({setpage}) {
+  function gotosignin(){
+    setpage("signin");
+  }
   return (
     <div
       className=" text-center"
       style={{
         paddingBottom: "1%",
-        background: " linear-gradient(to right, #f8fafc, #dbeafe)",
+            background: " linear-gradient(135deg, #FFFFFF 0%, #92afd5 55%, #E3F0FF 100%)",
         fontFamily: "Agbalumo",
         fontSize: "25px",
       }}
@@ -57,8 +60,8 @@ export default function header() {
               </a>
             </li>
             <li className="nav-item">
-              <a className="nav-link" href="#">
-                Features
+              <a className="nav-link" href="#" onClick={gotosignin}>
+                sign In
               </a>
             </li>
             <li className="nav-item">
