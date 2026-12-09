@@ -2,6 +2,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import child from "./image/child.png";
 import logo from "./image/logo.png";
+import headerPhoto from "./image/headerPhoto.jpg";
 import "./header.css";
 
 // import "@fontsource/agbalumo";
@@ -11,58 +12,19 @@ export default function header({setpage}) {
   }
   return (
     <div
-      className=" text-center"
+      className=" text-center  h-100"
       style={{
         paddingBottom: "1%",
-            background: " linear-gradient(135deg, #FFFFFF 0%, #92afd5 55%, #E3F0FF 100%)",
+            // background: " linear-gradient(135deg, #FFFFFF 0%, #92afd5 55%, #E3F0FF 100%)",
+        backgroundImage:`url(${headerPhoto})`,
+          backgroundSize: "cover",
+  backgroundPosition: "center",
+  backgroundRepeat: "no-repeat",
         fontFamily: "Agbalumo",
         fontSize: "25px",
+        height:"100vh"
       }}
     >
-      {/* <nav class="navbar md:navbar-expand bg-1">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="#">Navbar</a>
-    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon" aria-hidden="true"></span>
-    </button>
-    <dialog class="drawer drawer-end" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
-      <div class="drawer-header">
-        <h5 class="drawer-title" id="navbarDrawerLabel">Menu</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
-      </div>
-      <div class="drawer-body mb-2 md:mb-0">
-        <ul class="nav navbar-nav me-auto">
-          <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="#">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">Link</a>
-          </li>
-          <li class="nav-item">
-            <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
-              Menu
-            </button>
-            <div class="menu">
-              <a class="menu-item" href="#">Action</a>
-              <a class="menu-item" href="#">Another action</a>
-              {/* <hr class="menu-divider"> */}
-              {/*<a class="menu-item" href="#">Something else here</a>
-            </div>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link disabled" aria-disabled="true">Disabled</a>
-          </li>
-        </ul>
-        <form class="hstack gap-2" role="search">
-          <input class="form-control" type="search" placeholder="Search" aria-label="Search"/>
-          <button class="btn-solid btn-icon theme-secondary" type="submit">
-            <svg class="bi" width="16" height="16"><use href="#search" /></svg>
-          </button>
-        </form>
-      </div>
-    </dialog>
-  </div>
-</nav> */}
        <div
         className="d-flex justify-content-between  px-12 align-items-center font1"
         style={{ background: "transparent", marginRight: "7%" }}
@@ -80,12 +42,11 @@ export default function header({setpage}) {
               style={{ color: "#ffffff" }}
             ></i>
           </span> 
-           {/* <img src={logo} alt='logo' style={{width:"5%",height:"20%"}}/>  */}
            <div style={{ paddingTop: "10px", marginLeft: "15px" }}>
-            <h4 style={{ fontSize: "35px" }}>
-              Bright<span style={{ color: "#3b82f6" }}>Smile</span>
+            <h4 className="fg-secondary" style={{ fontSize: "35px" }}>
+              Smiley<span style={{ color: "#3b82f6" }}>Tooth</span>
             </h4>
-            <p style={{ fontSize: "13px" }}>DENTAL CARE</p>
+            <p className="fg-secondary" style={{ fontSize: "13px" }}>DENTAL CARE</p>
           </div> 
         </div> 
 
@@ -134,14 +95,15 @@ export default function header({setpage}) {
       <div
         style={{
           display: "flex ",
-          justifyContent: "space-around",
+          justifyContent: "start",
           alignItems: "center",
-          
+          paddingBlockStart:"3rem",
+          paddingInlineStart:"13rem"
         }}
       >
         <div>
           <h1
-            className="font1 mb-0"
+            className="font1 mb-0 fg-secondary"
             style={{
               fontSize: "50px",
               animationName: "opcit",
@@ -156,13 +118,13 @@ export default function header({setpage}) {
             your family in a Comfortable<br></br> environment.
           </p>
         </div>
-        <img
+        {/* <img
           src={child}
           alt="child"
           style={{ width: "18%", borderRadius: "50%" }}
-        />
+        /> */}
       </div>
-     <div style={{display:"flex",justifyContent:"space-around",marginRight:"10%"}}>
+     <div style={{display:"flex",justifyContent:"space-around",marginRight:"10%", paddingBlockStart: "6rem"}}>
       <div
         style={{
           
@@ -180,7 +142,7 @@ export default function header({setpage}) {
       >
         <div>
           <i class="fa-solid fa-tooth" style={{ color: "#3b82f6" }}></i>
-          <h4 className="font1 mb-0">General Dentistry</h4>
+          <h4 className="font1 mb-0 fg-secondary">General Dentistry</h4>
           <p className="font2 mb-0" style={{ fontSize: "14px", color: "gray" }}>
             Complete care for<br></br> a healthy smile
           </p>
@@ -191,7 +153,7 @@ export default function header({setpage}) {
             style={{ color: "#3b82f6" }}
           ></i>
 
-          <h4 className="font1 mb-0">Cosmeteic Dentistry</h4>
+          <h4 className="font1 mb-0 fg-secondary">Cosmeteic Dentistry</h4>
           <p className="font2 mb-0" style={{ fontSize: "14px", color: "gray" }}>
             Enhance your smile<br></br> with confidence
           </p>
@@ -199,7 +161,7 @@ export default function header({setpage}) {
         <div>
           <i class="fa-solid fa-teeth" style={{ color: "#3b82f6" }}></i>
 
-          <h4 className="font1 mb-0">Dental Implants</h4>
+          <h4 className="font1 mb-0 fg-secondary">Dental Implants</h4>
           <p className="font2 mb-0" style={{ fontSize: "14px", color: "gray" }}>
             Long-lasting solutions<br></br> for missing teeth
           </p>
@@ -210,7 +172,7 @@ export default function header({setpage}) {
             style={{ color: "#3b82f6" }}
           ></i>
 
-          <h4 className="font1">Teeth Whitening</h4>
+          <h4 className="font1 fg-secondary">Teeth Whitening</h4>
           <p className="font2" style={{ fontSize: "14px", color: "gray" }}>
             Brighter smile in just<br></br> ine visit
           </p>
@@ -235,7 +197,7 @@ export default function header({setpage}) {
               style={{ color: "#3b82f6" }}
             ></i>
             <div >
-              <h4 className="font1">Latest Tech</h4>
+              <h4 className="font1 fg-secondary">Latest Tech</h4>
               <p className="font2" style={{ fontSize: "14px", color: "gray" }}>
                 Modern Equipment <br></br> & pain-free care.
               </p>
