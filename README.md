@@ -36,7 +36,9 @@ but these commands are written just for once !!!
 ### BackEnd
 first , write in command line of backend folder these lines :
 ```powershell
-npm install 
+Remove-Item -Recurse -Force node_modules
+npm install
+npm run dev
 ```
 __________________________________________________________
 but these commands are written just for once !!!
