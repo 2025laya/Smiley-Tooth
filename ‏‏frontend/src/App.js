@@ -17,8 +17,6 @@ function App() {
   const [page,setpage]=useState("home")
   return (
     <div>
-      <Header></Header>
-      <Dent></Dent>
       {/* <Login></Login> */}
       {page==="home" &&(<div><Header setpage={setpage}/> <Dentists/></div>)}
       {/* <Login></Login> */}
