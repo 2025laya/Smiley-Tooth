@@ -19,11 +19,55 @@ export default function header({setpage}) {
         fontSize: "25px",
       }}
     >
-      <div
+      {/* <nav class="navbar md:navbar-expand bg-1">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Navbar</a>
+    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
+    <dialog class="drawer drawer-end" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
+      <div class="drawer-header">
+        <h5 class="drawer-title" id="navbarDrawerLabel">Menu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+      </div>
+      <div class="drawer-body mb-2 md:mb-0">
+        <ul class="nav navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Link</a>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
+              Menu
+            </button>
+            <div class="menu">
+              <a class="menu-item" href="#">Action</a>
+              <a class="menu-item" href="#">Another action</a>
+              {/* <hr class="menu-divider"> */}
+              {/*<a class="menu-item" href="#">Something else here</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+          </li>
+        </ul>
+        <form class="hstack gap-2" role="search">
+          <input class="form-control" type="search" placeholder="Search" aria-label="Search"/>
+          <button class="btn-solid btn-icon theme-secondary" type="submit">
+            <svg class="bi" width="16" height="16"><use href="#search" /></svg>
+          </button>
+        </form>
+      </div>
+    </dialog>
+  </div>
+</nav> */}
+       <div
         className="d-flex justify-content-between  px-12 align-items-center font1"
         style={{ background: "transparent", marginRight: "7%" }}
-      >
-        <div
+      > 
+         <div
           style={{ display: "flex", alignItems: "center", marginLeft: "7%" }}
         >
           <span className="fa-stack" style={{ fontSize: "20px" }}>
@@ -35,17 +79,17 @@ export default function header({setpage}) {
               className="fa-solid fa-tooth fa-stack-1x"
               style={{ color: "#ffffff" }}
             ></i>
-          </span>
-          {/* <img src={logo} alt='logo' style={{width:"5%",height:"20%"}}/> */}
-          <div style={{ paddingTop: "10px", marginLeft: "15px" }}>
+          </span> 
+           {/* <img src={logo} alt='logo' style={{width:"5%",height:"20%"}}/>  */}
+           <div style={{ paddingTop: "10px", marginLeft: "15px" }}>
             <h4 style={{ fontSize: "35px" }}>
               Bright<span style={{ color: "#3b82f6" }}>Smile</span>
             </h4>
             <p style={{ fontSize: "13px" }}>DENTAL CARE</p>
-          </div>
-        </div>
+          </div> 
+        </div> 
 
-        <div data-bs-toggle="nav-overflow">
+       <div data-bs-toggle="nav-overflow"> 
           <ul
             className="nav nav-underline gap-8"
             style={{
@@ -85,13 +129,14 @@ export default function header({setpage}) {
               </a>
             </li>
           </ul>
-        </div>
-      </div>
+         </div> 
+       </div> 
       <div
         style={{
           display: "flex ",
           justifyContent: "space-around",
           alignItems: "center",
+          
         }}
       >
         <div>
