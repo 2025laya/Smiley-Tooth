@@ -29,9 +29,6 @@ const userSchema = new mongoose.Schema(
       trim: true,
     },
 
-    // ==========================================
-    // حقول خاصة بالطبيب فقط (Doctor Profile & CV)
-    // ==========================================
     experienceYears: {
       type: Number,
       default: 0,
