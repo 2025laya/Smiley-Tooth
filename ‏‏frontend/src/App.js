@@ -8,6 +8,7 @@ import Dentists from './dentists';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.min.js';
 import Header from './header';
+import Sec1 from './section1';
 // import './all.min.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
@@ -16,9 +17,13 @@ import { useState } from 'react';
 function App() {
   const [page,setpage]=useState("home")
   return (
-    <div>
+    <div style={{backgroundColor:"#dbeafe"}}>
       {/* <Login></Login> */}
-      {page==="home" &&(<div><Header setpage={setpage}/> <Dentists/></div>)}
+      {page==="home" &&(<div>
+       <Header setpage={setpage}/>
+       <Sec1  style={{height:"1vh"}} />
+       <Dentists/>
+       </div>)}
       {/* <Login></Login> */}
       {page==="signin" &&(<Signin setpage={setpage}/>)}
       {page==="signup" &&(<Signup setpage={setpage}/>)}

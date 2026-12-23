@@ -2,7 +2,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import child from "./image/child.png";
 import logo from "./image/logo.png";
-import headerPhoto from "./image/headerPhoto.jpg";
+import headerPhoto from "./image/headerPhoto1.png";
 import "./header.css";
 
 // import "@fontsource/agbalumo";
